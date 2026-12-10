@@ -1494,5 +1494,91 @@
         update();
       })();
     </script>
-  </body>
+  <!-- Parkline landing states: bookings-closed (Dec 10 11:59 PM Denver) + post-pilot thank-you.
+     SUCCESS_STATE stays false until Luna flips it after the pilot KPI is confirmed.
+     Capture uses mailto (same pattern as the Club form) until the booking-app waitlist exists. -->
+<style>
+  .pl-state{border-top:1px solid var(--line);padding:3.5rem 0}
+  .pl-state .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+  .pl-state h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:.8rem 0 1rem;max-width:18ch}
+  .pl-state p.lede{color:var(--muted);max-width:52ch;font-size:1.06rem}
+  .pl-state form{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem;max-width:640px}
+  .pl-state input{flex:1 1 280px;background:var(--deep);border:1px solid var(--line);color:var(--ivory);border-radius:999px;padding:.95rem 1.3rem;font:inherit}
+  .pl-state input::placeholder{color:var(--taupe)}
+  .pl-state input:focus{outline:2px solid var(--gold);outline-offset:2px}
+  .pl-state button{background:var(--gold);color:#1a1a1a;border:0;border-radius:999px;padding:.95rem 1.7rem;font:inherit;font-weight:700;cursor:pointer}
+  .pl-state .fine{color:var(--taupe);font-size:.85rem;margin-top:.9rem}
+  .pl-state .done{color:var(--gold);font-weight:700;margin-top:1.2rem;display:none}
+</style>
+<script>
+(function () {
+  var SUCCESS_STATE = false; /* Luna: flip to true after pilot KPI confirmed */
+  var FORCE_STATE = null; /* test copies only: "closed" | "ended" | "success" */
+  var CLOSE_UTC = Date.UTC(2026, 11, 11, 6, 59, 59); /* Dec 10 11:59:59 PM Denver (MST) */
+  var PILOT_END_UTC = Date.UTC(2026, 11, 13, 2, 0, 0); /* Dec 12 7:00 PM Denver (MST) */
+  var now = Date.now();
+  var state = FORCE_STATE || (now < CLOSE_UTC ? "booking" : now < PILOT_END_UTC ? "closed" : SUCCESS_STATE ? "success" : "ended");
+  if (state === "booking") return;
+
+  var COPY = {
+    closed: {
+      eyebrow: "Griffis Union Station · Pilot Day Sat, Dec 12",
+      title: "Bookings are closed — thank you, Griffis neighbors.",
+      lede: "Want first access if a spot opens or we add another day? Leave your email or mobile number and we'll tell you before anyone else.",
+      line: "Bookings are closed · Thank you, Griffis neighbors · Pilot Day Sat, Dec 12",
+      cta: "Join the waitlist",
+      subject: "Parkline waitlist — Griffis Pilot Day"
+    },
+    ended: {
+      eyebrow: "Griffis Union Station · Pilot Day",
+      title: "Thank you, Griffis neighbors.",
+      lede: "Pilot Day has ended. Want to know the next Service Day date before anyone else? Leave your email or mobile number and we'll notify you first.",
+      line: "Pilot Day has ended · Thank you, Griffis neighbors",
+      cta: "Notify me first",
+      subject: "Parkline — notify me about the next Service Day"
+    },
+    success: {
+      eyebrow: "Griffis Union Station · Pilot Day",
+      title: "Thank you, Griffis neighbors — Pilot Day was a success.",
+      lede: "Want to know the next Service Day date before anyone else? Leave your email or mobile number and we'll notify you first.",
+      line: "Pilot Day was a success · Thank you, Griffis neighbors",
+      cta: "Notify me first",
+      subject: "Parkline — notify me about the next Service Day"
+    }
+  }[state];
+
+  var line = document.querySelector(".booking-line");
+  if (line) line.textContent = COPY.line;
+  var heroBook = document.querySelector(".hero-book");
+  if (heroBook) { heroBook.textContent = COPY.cta + " →"; heroBook.setAttribute("href", "#waitlist"); }
+  var sticky = document.querySelector("#sticky-book a");
+  if (sticky) { sticky.textContent = COPY.cta; sticky.setAttribute("href", "#waitlist"); }
+
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+  var section = document.createElement("section");
+  section.className = "container pl-state";
+  section.id = "waitlist";
+  section.innerHTML =
+    '<p class="eyebrow">' + COPY.eyebrow + "</p>" +
+    "<h2>" + COPY.title + "</h2>" +
+    '<p class="lede">' + COPY.lede + "</p>" +
+    '<form id="pl-waitlist-form">' +
+    '<input id="pl-contact" type="text" autocomplete="email" placeholder="Email or mobile number" aria-label="Email or mobile number" required />' +
+    '<button type="submit">' + COPY.cta + "</button></form>" +
+    '<p class="fine">We\'ll only contact you about Parkline availability. No spam, ever.</p>' +
+    '<p class="done" id="pl-done">You\'re on the list. You\'ll be the first to know.</p>';
+  hero.parentNode.insertBefore(section, hero.nextSibling);
+
+  document.getElementById("pl-waitlist-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var contact = document.getElementById("pl-contact").value.trim();
+    if (!contact) return;
+    var body = "Please notify me first about the next Parkline Service Day.\nContact: " + contact + "\nSource: " + state;
+    window.location.href = "mailto:parklinecar@gmail.com?subject=" + encodeURIComponent(COPY.subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById("pl-done").style.display = "block";
+  });
+})();
+</script>
+</body>
 </html>
