@@ -388,9 +388,9 @@
         padding-bottom: 0.2rem;
       }
       .tier-top {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: flex-start;
-        justify-content: space-between;
         gap: 1rem;
       }
       .tier h3 {
@@ -533,6 +533,22 @@
         content: "✓";
         color: var(--gold);
         flex: none;
+      }
+      .addon-prices li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0.45rem 0.65rem;
+      }
+      .addon-prices strong {
+        color: var(--ivory);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .addon-prices small {
+        display: block;
+        font-size: 0.875rem;
       }
 
       /* FAQ */
@@ -855,6 +871,28 @@
         }
         .tier h3 {
           padding-top: 0.35rem;
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        .tier-top {
+          gap: 0.75rem;
+        }
+        .tier-price {
+          font-size: clamp(1.9rem, 8.5vw, 2.7rem);
+        }
+        .tier--restoration .tier-top {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.65rem;
+        }
+        .tier--restoration .tier-price {
+          font-size: clamp(1.85rem, 7.8vw, 2.35rem);
+          line-height: 1.1;
+          white-space: normal;
+        }
+        .badge {
+          max-width: 100%;
+          white-space: normal;
+          letter-spacing: 0.1em;
         }
         .services-head {
           padding-left: 0;
@@ -1098,7 +1136,7 @@
             </ul>
           </div>
 
-          <div class="tier">
+          <div class="tier tier--restoration">
             <div class="tier-top">
               <h3>Restoration &amp; Deep Extraction</h3>
               <strong class="tier-price">From $399</strong>
@@ -1112,11 +1150,11 @@
               <h3>Add-ons</h3>
             </div>
             <p class="tier-desc">Personalize your care.</p>
-            <ul class="checklist">
-              <li>Pet Hair — from +$39</li>
-              <li>Leather &amp; Trim — +$39</li>
-              <li>Paint &amp; Glass — +$69</li>
-              <li>Seat Extraction — from +$79, by photo consultation</li>
+            <ul class="checklist addon-prices">
+              <li><span>Pet Hair</span><strong>from +$39</strong></li>
+              <li><span>Leather &amp; Trim</span><strong>+$39</strong></li>
+              <li><span>Paint &amp; Glass</span><strong>+$69</strong></li>
+              <li><span>Seat Extraction<small>By photo consultation</small></span><strong>from +$79</strong></li>
             </ul>
           </div>
         </div>
