@@ -676,6 +676,7 @@ footer {
 }
 .info-list {
   list-style:none;
+  padding:0;
   margin-top:24px;
   border-top:1px solid #d2c5ab;
   display:grid;
@@ -752,6 +753,7 @@ footer {
 }
 .enhancements ul {
   list-style:none;
+  padding:0;
   margin:12px 0;
   font-size:14px;
   line-height:1.6;
@@ -843,6 +845,8 @@ footer {
   .hero {
     background-image:linear-gradient(90deg,rgba(10,9,8,.54),rgba(10,9,8,.40) 52%,rgba(10,9,8,.03) 85%),linear-gradient(180deg,rgba(10,9,8,.62),rgba(10,9,8,.02) 34%,rgba(10,9,8,.88) 86%),url("/assets/premium/hero.jpg");
     background-position:center 74%;
+    background-size:cover;
+    background-repeat:no-repeat;
   }
   .p-body {
     display:flex;
