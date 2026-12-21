@@ -572,6 +572,29 @@ section[id] {
 .scope-list li + li {
   margin-top: 0.45rem;
 }
+.scope-list {
+  list-style: none;
+  padding-left: 0;
+}
+.scope-list li {
+  display: flex;
+  gap: 0.65rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.scope-list li::before {
+  content: "✓";
+  color: var(--gold);
+  flex: none;
+}
+.service-row .menu-includes {
+  grid-column: 1 / -1;
+  margin: 0.35rem 0 0.65rem;
+}
+.service-row .exterior-extra {
+  grid-column: 1 / -1;
+  margin: 0.15rem 0 0.75rem;
+}
 .notice {
   display: grid;
   gap: 0.35rem;
@@ -795,6 +818,7 @@ section[id] {
   .service-row--restoration .service-price { grid-area: 2/1; text-align: left; white-space: normal; }
   .service-row--restoration p { grid-area: 3/1; }
   .service-row--restoration .restoration-photo { grid-area: 4/1; }
+  .service-row--restoration .inline-action { grid-area: auto / 1; justify-self: start; }
   .feature {
     gap: 1.5rem;
   }
