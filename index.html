@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/assets/icon.png">
   <link rel="preload" as="image" href="/assets/premium/hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/site.css?v=4cde88c030cb">
-  <script defer src="/assets/site.js?v=e003de345961"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=da260d5db36a">
+  <script defer src="/assets/site.js?v=a0aaddaf1246"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,16 +50,66 @@
 <section class="screen cream" id="lineup">
   <div class="eyebrow">The lineup</div>
   <h2>Three levels.<br>No confusion.</h2>
-  <div class="lineup">
-    <a class="tier" href="/services/exterior-rinseless/" aria-label="Exterior, $49, view service">
-      <div><h3>Exterior</h3><p>No keys needed.</p></div><b>$49</b>
-    </a>
-    <a class="tier hero-tier" href="/services/signature-complete/" aria-label="Signature, $199, view service">
-      <div><h3>Signature</h3><p>The Parkline standard.</p></div><b>$199<small>Recommended</small></b>
-    </a>
-    <a class="tier" href="/services/restoration/" aria-label="Restoration, from $399, view service">
-      <div><h3>Restoration</h3><p>By photo consultation.</p></div><b>From $399<small>Consultation</small></b>
-    </a>
+  <div class="lineup" data-lineup-accordion>
+    <div class="tier">
+      <h3 class="tier-heading">
+        <button class="tier-toggle" type="button" id="exterior-toggle" aria-expanded="false" aria-controls="exterior-details">
+          <span class="tier-copy"><span class="tier-name">Exterior</span><span class="tier-subtitle">No keys needed.</span></span>
+          <b>$49</b><span class="tier-chevron" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="tier-panel" id="exterior-details" role="region" aria-labelledby="exterior-toggle" aria-hidden="true">
+        <div class="tier-panel-inner">
+          <ul>
+            <li>Premium rinseless wash</li>
+            <li>Wheels and tires detailed</li>
+            <li>Exterior glass</li>
+            <li>Tire dressing</li>
+            <li>Photo report included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tier hero-tier">
+      <h3 class="tier-heading">
+        <button class="tier-toggle" type="button" id="signature-toggle" aria-expanded="false" aria-controls="signature-details">
+          <span class="tier-copy"><span class="tier-name">Signature</span><span class="tier-subtitle">The Parkline standard.</span></span>
+          <b>$199<small>Recommended</small></b><span class="tier-chevron" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="tier-panel" id="signature-details" role="region" aria-labelledby="signature-toggle" aria-hidden="true">
+        <div class="tier-panel-inner">
+          <ul>
+            <li>Everything in Exterior</li>
+            <li>Deep interior care</li>
+            <li>Leather cleaned and conditioned</li>
+            <li>Carpet, mats and trunk</li>
+            <li>Interior glass</li>
+            <li>Before &amp; after photo report</li>
+          </ul>
+          <p class="tier-note">Keys required.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tier">
+      <h3 class="tier-heading">
+        <button class="tier-toggle" type="button" id="restoration-toggle" aria-expanded="false" aria-controls="restoration-details">
+          <span class="tier-copy"><span class="tier-name">Restoration</span><span class="tier-subtitle">By photo consultation.</span></span>
+          <b><span class="tier-price-prefix">From</span> $399<small>Consultation</small></b><span class="tier-chevron" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class="tier-panel" id="restoration-details" role="region" aria-labelledby="restoration-toggle" aria-hidden="true">
+        <div class="tier-panel-inner">
+          <ul>
+            <li>Everything in Signature</li>
+            <li>Deep seat and carpet extraction</li>
+            <li>Stain treatment by photo quote</li>
+            <li>Final inspection</li>
+          </ul>
+          <p class="tier-note">Scope and price confirmed before work begins.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="trust">
     <h3>Handled by Parkline.</h3>

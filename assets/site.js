@@ -37,3 +37,39 @@ if (comparison) {
 
   updateComparison();
 }
+
+const lineup = document.querySelector("[data-lineup-accordion]");
+
+if (lineup) {
+  const buttons = [...lineup.querySelectorAll(".tier-toggle")];
+  const panels = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let change = 0;
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const opening = button.getAttribute("aria-expanded") === "false";
+      const currentChange = ++change;
+
+      buttons.forEach((control, index) => {
+        const expanded = opening && control === button;
+        control.setAttribute("aria-expanded", String(expanded));
+        panels[index].setAttribute("aria-hidden", String(!expanded));
+      });
+
+      if (!opening) return;
+
+      requestAnimationFrame(async () => {
+        // Wait until the outgoing and incoming rows finish resizing before scrolling.
+        const transitions = panels.flatMap(panel => panel.getAnimations());
+        await Promise.allSettled(transitions.map(animation => animation.finished));
+        if (currentChange !== change) return;
+
+        button.closest(".tier").scrollIntoView({
+          block: "nearest",
+          behavior: reducedMotion.matches ? "instant" : "smooth"
+        });
+      });
+    });
+  });
+}
