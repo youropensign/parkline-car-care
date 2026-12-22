@@ -950,6 +950,22 @@ footer {
 
 /* Keep important section content outside the fixed CTA's touch-safe area. */
 @media (max-width:899px) {
+  #top.hero {
+    background:#171410;
+  }
+  #top .hero-art {
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  #top.hero::before {
+    background:linear-gradient(180deg,#171410 0%,#171410 29%,rgba(10,9,8,.32) 46%,transparent 61%);
+  }
+  #top .hero-copy {
+    margin-bottom:84px;
+  }
+  #top h1,#top .lede,#top .hero-line {
+    text-shadow:0 2px 8px rgba(10,9,8,.85);
+  }
   html {
     scroll-padding-bottom:calc(136px + env(safe-area-inset-bottom,0px));
   }
