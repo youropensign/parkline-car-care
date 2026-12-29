@@ -6,7 +6,7 @@
 .levels summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:20px 0;font:400 clamp(18px,5vw,26px)/1.15 Jost,sans-serif}
 summary::-webkit-details-marker{display:none}
 .levels summary span:first-child{flex:1}
-.levels summary small{display:inline-block;font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:5px 8px;background:#c8a35a;color:#1d1b18}
+.levels summary small{display:inline-block;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:5px 8px;background:#c8a35a;color:#1d1b18}
 .levels summary:after{content:'+';color:#a07d38}
 .levels details[open] summary:after{content:'−'}
 .levels img{width:100%;height:clamp(150px,42vw,320px);object-fit:cover}
@@ -28,3 +28,10 @@ footer a{color:inherit}
   .hlinks a[href="/"]{display:none}
   .sticky .what #stName{font-size:16px;white-space:normal;line-height:1.1}
 }
+
+#hdr:not(.solid){
+  background:linear-gradient(to bottom,rgba(18,17,15,.84),rgba(18,17,15,.62) 75%,transparent);
+  text-shadow:0 1px 4px #111;
+}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:12px}
+#residentMenu{scroll-margin-top:70px}
