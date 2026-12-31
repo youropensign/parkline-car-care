@@ -1,0 +1,31 @@
+html:has(#walkthrough[open]){overflow:hidden}
+#walkthrough{margin:auto;padding:0;border:0;width:min(100%,480px);max-width:100%;max-height:100dvh;
+  background:var(--cream);color:var(--ink);overscroll-behavior:contain}
+#walkthrough::backdrop{background:rgba(23,21,18,.84)}
+#walkthrough [hidden]{display:none}
+.walk-header{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 4px 20px;
+  background:var(--graphite);color:var(--cream);text-transform:uppercase;font:500 13px Jost,sans-serif;letter-spacing:.22em}
+.walk-header b{color:var(--gold-bright);font-weight:400}
+#walk-close{background:none;border:0;width:44px;height:44px;font-size:27px;cursor:pointer}
+.walk-body{padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+#walk-title{font:400 clamp(23px,6.35vw,30px)/1.15 Jost,sans-serif;margin:0 0 18px;outline:none}
+#walk-form{display:grid;gap:12px}
+#walk-form label{display:block;color:var(--ink);font:500 12px/1.25 Inter,sans-serif;letter-spacing:0;text-transform:none;min-width:0;margin:0}
+#walk-form small{font:400 11px Inter,sans-serif;color:var(--mut)}
+#walk-form :is(input,select,textarea){display:block;width:100%;min-width:0;max-width:100%;height:42px;
+  font:400 16px/1.3 Inter,sans-serif;padding:8px 9px;margin:5px 0 0;background:var(--paper);
+  border:1px solid #afa696;border-radius:3px;color:var(--ink);box-sizing:border-box}
+#walk-form input[type="tel"]{height:42px}
+#walk-form textarea{height:58px;resize:vertical}
+#walk-form textarea::placeholder{font-size:13px}
+#walk-form :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.walk-pair{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px}
+.walk-note,#walk-error{font-size:12px;color:var(--mut);line-height:1.4}
+#walk-error{color:#872b17}
+.walk-action{width:100%;min-height:50px;cursor:pointer;background:var(--gold-bright);color:#1a160d;
+  border:0;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.17em}
+.walk-action:disabled{opacity:.65;cursor:wait}
+#walk-done p{font-size:15px;line-height:1.6;margin-bottom:20px}
+#walkthrough:has(#walk-done:not([hidden])){width:min(calc(100% - 32px),430px)}
+@media(max-width:355px){.walk-pair{grid-template-columns:1fr}}
+@media(max-width:480px){#pilot .btn,.hero-copy-bldg .btn{font-size:11px;letter-spacing:.11em;padding-inline:10px}}
