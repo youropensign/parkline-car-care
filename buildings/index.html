@@ -758,8 +758,6 @@ input.err{border-bottom:2px solid #b3402a}
   window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
 </script>
 <script async src="https://www.clarity.ms/tag/100dk85197u"></script>
-<link rel="stylesheet" href="/doors/walkthrough.css">
-<script defer src="/doors/walkthrough.js"></script>
 </head>
 <body>
 <header id="hdr">
@@ -791,7 +789,7 @@ input.err{border-bottom:2px solid #b3402a}
       <div class="goldline" aria-hidden="true"></div>
       <p class="zero-line"><b>$0 cost to your property.</b> Your team runs none of this.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#pilot">Request a Private Walkthrough →</a>
+        <a class="btn btn-gold" href="#pilot">Bring Parkline to your building →</a>
       </div>
     </div>
   </div>
@@ -905,7 +903,7 @@ input.err{border-bottom:2px solid #b3402a}
         </div>
       </section>
 
-      <section class="pilot" id="pilot"><p class="eyebrow">Private walkthrough</p><h3>One Saturday.<br><em>Judge that.</em></h3><p class="sub">Tell us about your building and arrange a garage walkthrough.</p><a class="btn btn-gold" href="#pilot">Request a Private Walkthrough →</a></section>
+      <section class="pilot" id="pilot"><p class="eyebrow">Request a pilot</p><h3>One Saturday.<br><em>Judge that.</em></h3><p class="sub">Tell us about your building and arrange a garage walkthrough.</p><a class="btn btn-gold" href="tel:+17209270053">Call Parkline →</a></section>
 
     </div>
   </div>
@@ -940,40 +938,4 @@ input.err{border-bottom:2px solid #b3402a}
 
 
 
-<dialog id="walkthrough" aria-labelledby="walk-title" data-clarity-mask="true">
-  <div class="walk-header">
-    <span>Parkline <b>Buildings</b></span>
-    <button id="walk-close" type="button" aria-label="Close walkthrough">×</button>
-  </div>
-  <div class="walk-body">
-    <h2 id="walk-title" tabindex="-1">Request a Private Walkthrough</h2>
-    <form id="walk-form" method="dialog">
-      <label>Property name<input name="property" required maxlength="160" autocomplete="off"></label>
-      <label>Management company<input name="company" required maxlength="160" autocomplete="organization"></label>
-      <div class="walk-pair">
-        <label>Number of residences<input name="units" type="number" inputmode="numeric" min="1" max="999999" required></label>
-        <label>Garage type<select name="garage" required>
-          <option value="">Select</option><option>Underground</option><option>Above ground</option>
-          <option>Surface lot</option><option>Mixed</option><option>Other</option>
-        </select></label>
-      </div>
-      <label>Contact name<input name="contact" required maxlength="160" autocomplete="name"></label>
-      <label>Work email<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
-      <div class="walk-pair">
-        <label>Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-        <label>Preferred walkthrough date <small>(optional)</small><input type="date" name="preferredDate"></label>
-      </div>
-      <label>Notes <small>(optional)</small><textarea name="notes" rows="2" maxlength="1000" placeholder="Please omit resident information."></textarea></label>
-      <label hidden aria-hidden="true">Website<input tabindex="-1" name="website" autocomplete="off"></label>
-      <p class="walk-note">We’ll use your details to follow up. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
-      <p id="walk-error" role="alert" hidden></p>
-      <button class="walk-action" type="submit">Send request →</button>
-    </form>
-    <div id="walk-done" hidden>
-      <p>Thank you. We’ll contact you about next steps.</p>
-      <p>No date has been scheduled and no pilot has been approved.</p>
-      <button class="walk-action" type="button">Back to Buildings</button>
-    </div>
-  </div>
-</dialog>
 </body></html>
